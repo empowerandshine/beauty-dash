@@ -301,7 +301,7 @@ html { scroll-behavior: smooth; }
       <div class="progress-bar"><span id="progBar"></span></div>
     </div>
     <nav class="toc" aria-label="Steps">
-      <a href="#s1">1 · How points work</a><a href="#s2">2 · Pick your Dream</a><a href="#s3">3 · Do the math</a><a href="#s4">4 · My goal</a><a href="#s5">5 · Weekly tracker</a><a href="#s6">6 · Team building</a>
+      <a href="#s1">1 · How points work</a><a href="#s2">2 · Pick your Dream</a><a href="#s3">3 · Do the math</a><a href="#s4">4 · My goal</a><a href="#s5">5 · Weekly tracker</a><a href="#s6">6 · Grow your team</a>
     </nav>
   </header>
 
@@ -379,7 +379,7 @@ html { scroll-behavior: smooth; }
             <label>Selling 1,000 to 1,999<small>8 points each</small><input type="number" min="0" inputmode="numeric" id="cPe2" placeholder="0"></label>
             <label>Selling 2,000+<small>12 points each</small><input type="number" min="0" inputmode="numeric" id="cPe3" placeholder="0"></label>
           </div>
-          <div class="math" id="mPe">No new teammates yet? That's OK! It's a bonus, not a must.</div>
+          <div class="math" id="mPe">Each new teammate who sells 500 PV gives you 4 points. That's like selling 1,600 PV yourself!</div>
         </div>
         <div class="calc-box dv">
           <h3>My team's sales (DV)</h3>
@@ -445,8 +445,9 @@ html { scroll-behavior: smooth; }
   <article class="board step" id="s6" data-step="6">
     <div class="swatch"><span>Step 6</span></div>
     <div class="board-body">
-      <h2>Team building plan (optional)</h2>
-      <p>New teammates are a bonus, not a must! If you'd like to grow, here's a simple plan. It's all about sharing your story so people come to you. We never message strangers out of the blue.</p>
+      <h2>Grow your team</h2>
+      <p>New teammates are the fastest way to climb the Dreams, and helping someone else start her business is the best feeling 💖 Here's a simple plan. It's all about sharing your story so people come to you. We never message strangers out of the blue.</p>
+      <div class="tip"><b>Once she says yes:</b> walk her through our Wash, Rinse, Repeat steps so she sells her first 500 PV fast. That's 4 points for you and a strong start for her!</div>
       <div class="cal">
         <div class="cal-m"><h3>December</h3><ol><li>B-roll video (your nails, your packages, your day)</li><li>Business blessing post</li><li>Opportunity Live</li><li>Opportunity post in your VIP group</li></ol></div>
         <div class="cal-m"><h3>January</h3><ol><li>Opportunity Zoom call</li><li>Business blessing post</li><li>Business FAQs in your Stories</li><li>Go Live in your VIP group and share the opportunity</li></ol></div>
@@ -549,7 +550,7 @@ html { scroll-behavior: smooth; }
     $("mPv").innerHTML = pvMo ? "<b>" + fmt(pvMo) + "</b> PV × " + months + " months = <b>" + fmt(pvTotal) + "</b> PV ÷ 400 = <b>" + pvPts + " points</b>" + (pvTotal / 400 > 125 ? " (that's the 125 max!)" : "") : "Type a number above.";
     var pe = num("cPe1") * 4 + num("cPe2") * 8 + num("cPe3") * 12;
     if (pe) $("mPe").innerHTML = "That's <b>" + pe + " points</b> from new teammates 🥳";
-    else $("mPe").textContent = "No new teammates yet? That's OK! It's a bonus, not a must.";
+    else $("mPe").textContent = "Each new teammate who sells 500 PV gives you 4 points. That's like selling 1,600 PV yourself!";
     var dvMo = num("cDv"), dvPts = Math.min(50, Math.floor(dvMo * months / 2000));
     $("mDv").innerHTML = dvMo ? "<b>" + fmt(dvMo) + "</b> DV × " + months + " months = <b>" + fmt(dvMo * months) + "</b> ÷ 2,000 = <b>" + dvPts + " points</b>" : "No team yet? Skip this one.";
     var nbd = num("cNbd") * Math.min(4, Math.floor(num("cNbdM")));
