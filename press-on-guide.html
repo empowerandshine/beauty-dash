@@ -338,6 +338,11 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
 .remover-hero { display: grid; grid-template-columns: 1fr; gap: 0; }
 .floatlist { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 9; background: var(--pink); color: var(--btn-fg); font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; font-size: 15px; padding: 12px 18px; border-radius: 999px; text-decoration: none; box-shadow: 0 8px 22px rgba(194, 56, 111, .35); }
 .floatlist[data-n="0"] { display: none; }
+.codebox { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--gold); color: #1D1D1B; border-radius: 14px; padding: 12px 14px; }
+.codebox p { margin: 0; color: #1D1D1B; font-size: 15px; }
+.codebox code { font-family: var(--display); letter-spacing: .06em; font-size: 16px; background: #fff; border-radius: 6px; padding: 1px 6px; }
+.codebox small { display: block; font-size: 12px; margin-top: 2px; }
+.codebox button { font: inherit; font-weight: 700; font-size: 14px; background: #1D1D1B; color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
 #cartBox { display: grid; gap: 10px; }
 #cartBox[hidden], #pickNails[hidden] { display: none; }
 #toast { white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
@@ -568,6 +573,7 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
     <div class="board-body">
       <h2>Find your perfect set 💅</h2>
       <p>These are the press-ons I've worn for 7+ years. There are 100+ styles at any time with new ones every week, and most are limited edition. If you love it, grab it!</p>
+      <div class="codebox"><p>🎁 <b>First order?</b> Use code <code>ABZTZGRT3CDMS5</code> for $5 off!<small>The shop buttons on this page add it for you automatically.</small></p><button type="button" id="copyCode">Copy</button></div>
       <div class="finder" id="nailFinder">
         <h3>Tell me about your nails</h3>
         <p class="small">Tap any that sound like you.</p>
@@ -649,6 +655,8 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
   try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
   state.done = state.done || {}; state.list = state.list || []; state.sizes = state.sizes || {}; state.checks = state.checks || {};
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var CODE = "ABZTZGRT3CDMS5";
+  function withCode(raw) { return "https://redaspenlove.com/discount/" + CODE + "?redirect=" + encodeURIComponent(raw); }
   function shop(path) { return "https://redaspenlove.com" + path + (path.indexOf("?") > -1 ? "&" : "?") + "pws=KarliJean"; }
 
   var PRODUCTS = {
@@ -689,13 +697,13 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
     var ids = state.list.map(function (k) { return PRODUCTS[k] && PRODUCTS[k][3]; }).filter(Boolean);
     var cb = document.getElementById("cartBox"); cb.hidden = !ids.length;
     if (ids.length) {
-      document.getElementById("fillCart").href = "https://redaspenlove.com/cart/add?" + ids.map(function (i) { return "id[]=" + i; }).join("&") + "&return_to=" + encodeURIComponent("/cart?pws=KarliJean");
+      document.getElementById("fillCart").href = withCode("/cart/add?" + ids.map(function (i) { return "id[]=" + i; }).join("&") + "&return_to=/cart?pws=KarliJean");
       var hasNails = state.list.indexOf("dashes") > -1, pk = document.getElementById("pickNails");
-      pk.hidden = !hasNails; pk.href = state.nailUrl || shop(PRODUCTS.dashes[2]);
+      pk.hidden = !hasNails; pk.href = state.nailUrl || withCode("/collections/all-nail-dashes?pws=KarliJean");
       document.getElementById("fillCart").textContent = hasNails ? "🛒 Step 1: Add my tools to my cart" : "🛒 Add it all to my cart";
       document.getElementById("cartNote").textContent = hasNails
         ? "Both buttons take you to my shop, and everything lands in the same cart there. Do step 1, come back, do step 2, then check out once with it all together. 💖"
-        : "One tap adds everything to your cart, ready for checkout.";
+        : "One tap adds everything to your cart, ready for checkout. Your $5 first-order code goes on automatically!";
     }
     var f = document.getElementById("floatList");
     f.setAttribute("data-n", String(state.list.length));
@@ -855,9 +863,9 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
     return bits.length ? bits.join(" · ") : "Any style";
   }
   function nailUrl() {
-    var u = new URL("https://redaspenlove.com/collections/all-nail-dashes"); u.searchParams.set("pws", "KarliJean");
-    document.querySelectorAll('#nailFinder input[data-key]:checked').forEach(function (i) { u.searchParams.append(i.getAttribute("data-key"), i.value); });
-    return u.href;
+    var q = ["pws=KarliJean"];
+    document.querySelectorAll('#nailFinder input[data-key]:checked').forEach(function (i) { q.push(i.getAttribute("data-key") + "=" + i.value); });
+    return withCode("/collections/all-nail-dashes?" + q.join("&"));
   }
   function updateNail() {
     document.getElementById("nailGo").href = nailUrl();
@@ -889,6 +897,11 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
   });
   updateNail();
 
+  document.getElementById("copyCode").addEventListener("click", function () {
+    var b = this;
+    function done() { b.textContent = "Copied! ✓"; setTimeout(function () { b.textContent = "Copy"; }, 2000); }
+    try { navigator.clipboard.writeText(CODE).then(done, function () { toast("Code: " + CODE); }); } catch (e) { toast("Code: " + CODE); }
+  });
   document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
 
   renderList(); renderProgress();
