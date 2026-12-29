@@ -271,10 +271,14 @@ details.how ul { margin: 8px 0; color: var(--muted); }
 .plays summary:not(:has(em))::after { margin-left: auto; }
 .plays details[open] summary::after { content: "–"; }
 .plays details p { margin: 8px 0 0; }
+.plays .taps ul { margin: 6px 0; padding-left: 18px; display: grid; gap: 4px; }
+.plays .taps p.small { margin: 10px 0 0; color: var(--muted); }
+.plays .taps a { color: var(--pink-ink); font-weight: 700; }
+.plays .tip { margin-top: 4px; }
 .plays .ge { font-size: 22px; width: 28px; text-align: center; }
 .plays .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .plays .btn { margin-top: 10px; }
-.btn.small { font-size: 14px; padding: 9px 16px; }
+.btn.small { font-size: 14px; padding: 9px 16px; color: var(--btn-fg); }
 .btn.ghost { background: transparent; color: var(--pink-ink); border: 2px solid var(--pink); }
 .plan { display: grid; gap: 0; }
 #planBody { display: grid; border: 2px dashed var(--check); border-radius: 14px; overflow: hidden; }
@@ -401,7 +405,30 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
       <p>These are the simple habits that build your business. Your first 30 days, you'll learn them. After that, you just <b>post, reply, repeat</b>.</p>
       <div class="plays">
         <details open><summary><span class="n">1</span> Launch it <em>Week 1</em></summary>
-          <p>Kick things off with your own <b>Nail Class</b> or <b>Beauty Dash</b> for your family and friends! It's a fun little shop-and-scroll page they can browse on their phone, anytime. No live video, no games, nothing to present. Your sponsor will help you.</p>
+          <p>Kick things off with your own <b>Nail Class</b> or <b>Beauty Dash</b> for your family and friends! It's a fun little shop-and-scroll page they can browse on their phone, anytime. No live video, no games, nothing to present. <b>You're the hostess</b>, so your friends' orders earn you free product too. Here's the whole thing, start to finish:</p>
+          <ol class="taps">
+            <li><b>Grab your Pop-Up link.</b> It's the one you made on Start Here, Step 2. No Pop-Up yet? <a href="https://empowerandshine.github.io/beauty-dash/start-here.html#s2" target="_blank" rel="noopener">Show me how</a>.</li>
+            <li><b>Make your page link.</b> Tap <b>Nail Class page</b> below (or <b>Beauty Dash page</b> for makeup and skincare). Scroll to the very bottom and tap <b>For Brand Ambassadors: make a hostess link</b>. Then fill it in:
+              <ul>
+                <li><b>Hostess first name:</b> your own name (you're the hostess!)</li>
+                <li><b>Pop-up link:</b> paste your Pop-Up link</li>
+                <li><b>Your name</b> and your <b>Messenger username</b> (the part after facebook.com/ on your profile), so friends' lists come straight to you</li>
+              </ul>
+              Tap <b>Copy hostess link</b> and paste it in your Notes app. Open it once to make sure your name shows up.</li>
+            <li><b>Warm up with 2 or 3 curiosity posts.</b> Spread them over a few days. Just a selfie with your nails and a short, happy caption. <b>No link, no brand name, no "comment below."</b> You're not selling anything, you're just sharing something you love. Let people get curious and ask!
+              <div class="copyline"><code>Obsessed with this set 😍 and I can't believe I did them myself!</code><button type="button" class="copy" data-copy="Obsessed with this set 😍 and I can&#x27;t believe I did them myself!">Copy</button></div><div class="copyline"><code>Day 8 and not one has popped off 🙌 I'm honestly shocked.</code><button type="button" class="copy" data-copy="Day 8 and not one has popped off 🙌 I&#x27;m honestly shocked.">Copy</button></div><div class="copyline"><code>Everyone keeps asking where I got my nails done 😂 My kitchen table, that's where!</code><button type="button" class="copy" data-copy="Everyone keeps asking where I got my nails done 😂 My kitchen table, that&#x27;s where!">Copy</button></div>
+              <p class="small" style="margin-top:14px"><b>💬 Reply ideas</b> for when someone wants to know more. Reply in the comments first, then send a message only if she asked. <b>Never name the brand or where they're from in the comments.</b> Keep that for her messages, so people don't go Google them and others still feel free to ask.</p><p class="small"><b>"Where did you get them?"</b></p><div class="copyline"><code>Thank you!! I did them myself 🥹 I'll message you!</code><button type="button" class="copy" data-copy="Thank you!! I did them myself 🥹 I&#x27;ll message you!">Copy</button></div><p class="small">Then in her messages:</p><div class="copyline"><code>Hi! Thanks so much for asking 💖 Here&#x27;s my little page with how I do them, how to find your size and how to make them last: (paste your link here) No pressure at all, just check it out whenever you have a minute! Happy to help if you have any questions 😊</code><button type="button" class="copy" data-copy="Hi! Thanks so much for asking 💖 Here&#x27;s my little page with how I do them, how to find your size and how to make them last: (paste your link here) No pressure at all, just check it out whenever you have a minute! Happy to help if you have any questions 😊">Copy</button></div><p class="small"><b>"Wait, press-ons?? Mine never last!"</b></p><div class="copyline"><code>Mine never did either!! I'll message you my tricks 💅</code><button type="button" class="copy" data-copy="Mine never did either!! I&#x27;ll message you my tricks 💅">Copy</button></div><p class="small">Then in her messages:</p><div class="copyline"><code>Okay, here's my secret: it's really 3 things. A good quality nail, the right prep, and the right glue technique. I put all my tricks on this little page for you: (paste your link here) No pressure at all, just check it out whenever! Happy to help if you have any questions 💅</code><button type="button" class="copy" data-copy="Okay, here&#x27;s my secret: it&#x27;s really 3 things. A good quality nail, the right prep, and the right glue technique. I put all my tricks on this little page for you: (paste your link here) No pressure at all, just check it out whenever! Happy to help if you have any questions 💅">Copy</button></div><p class="small"><b>"Did you get them done?"</b></p><div class="copyline"><code>Nope! Kitchen table, about 20 minutes 😂</code><button type="button" class="copy" data-copy="Nope! Kitchen table, about 20 minutes 😂">Copy</button></div><p class="small"><b>Just a compliment, like "So pretty!"</b></p><div class="copyline"><code>Thank you!! 🥹 This set is my favorite so far.</code><button type="button" class="copy" data-copy="Thank you!! 🥹 This set is my favorite so far.">Copy</button></div><p class="small">Paste your page link where it says (paste your link here). No reply? That's totally fine. Let it go, and keep posting 💖</p></li>
+            <li><b>Then tell them about your page.</b> After a few curiosity posts, people are already wondering, so this one feels natural. Copy one of these, tweak it so it sounds like you, and add a selfie with your nails or your makeup. <b>Don't put the link in the post.</b> People who are curious will comment.
+              <p class="small"><b>Nail Class post</b></p><div class="copyline"><code>Okay, I have to tell you guys something 🙈 I finally figured out how to make press-ons last over a week (the box directions do NOT work). So I made a little nail class page with all my tricks: how to find your size, how to put them on so they stay, and the sets I'm obsessed with right now. No live video, nothing to join. You just scroll on your phone whenever you have a minute. Comment ME and I'll send it to you! 💅</code><button type="button" class="copy" data-copy="Okay, I have to tell you guys something 🙈 I finally figured out how to make press-ons last over a week (the box directions do NOT work). So I made a little nail class page with all my tricks: how to find your size, how to put them on so they stay, and the sets I&#x27;m obsessed with right now. No live video, nothing to join. You just scroll on your phone whenever you have a minute. Comment ME and I&#x27;ll send it to you! 💅">Copy</button></div>
+              <p class="small"><b>Beauty Dash post</b></p><div class="copyline"><code>Okay, I have to tell you guys something 🙈 I've been testing a bunch of makeup and skincare lately, and I finally found my favorites (the skin tint is a game changer). So I made a little page with everything I love and how I use it. No live video, nothing to join. You just scroll on your phone whenever you have a minute. Comment ME and I'll send it to you! 💖</code><button type="button" class="copy" data-copy="Okay, I have to tell you guys something 🙈 I&#x27;ve been testing a bunch of makeup and skincare lately, and I finally found my favorites (the skin tint is a game changer). So I made a little page with everything I love and how I use it. No live video, nothing to join. You just scroll on your phone whenever you have a minute. Comment ME and I&#x27;ll send it to you! 💖">Copy</button></div></li>
+            <li><b>Reply to every comment.</b> When someone comments ME, reply under her comment:<div class="copyline"><code>Sent! Check your messages 💌</code><button type="button" class="copy" data-copy="Sent! Check your messages 💌">Copy</button></div>
+              Then tap her name, tap <b>Message</b>, and send your link:<div class="copyline"><code>Hi! Here's my little page 💖 (paste your link here) Check it out whenever you have a minute. If you want help picking a size, a shade or a set, just message me. I'm happy to help!</code><button type="button" class="copy" data-copy="Hi! Here&#x27;s my little page 💖 (paste your link here) Check it out whenever you have a minute. If you want help picking a size, a shade or a set, just message me. I&#x27;m happy to help!">Copy</button></div>
+              Everyone else? Reply like a friend would. Links only go in messages, never in the comments.</li>
+            <li><b>Help them shop.</b> Friends can shop your link on their own, or tap <b>Send my list</b> on your page so their picks land in your Messenger. Answer questions, help with sizes, and say thank you. Building a cart for someone the first time? Your sponsor will show you.</li>
+            <li><b>Post once more, 3 or 4 days later.</b> Some friends miss the first one!<div class="copyline"><code>So many of you asked about my nails this week! 🥹 If you missed my little nail class page, comment ME and I'll send it your way 💅</code><button type="button" class="copy" data-copy="So many of you asked about my nails this week! 🥹 If you missed my little nail class page, comment ME and I&#x27;ll send it your way 💅">Copy</button></div></li>
+            <li><b>Take care of every order.</b> That's Play 4 below 💖</li>
+          </ol>
+          <div class="tip"><b>Sponsors:</b> sit with her (or hop on a quick call) for steps 1 and 2. It takes about 10 minutes, and then she's ready to start her curiosity posts.</div>
           <div class="row"><a class="btn small" href="https://empowerandshine.github.io/beauty-dash/nails.html?team=shine" target="_blank" rel="noopener">Nail Class page</a><a class="btn small ghost" href="https://empowerandshine.github.io/beauty-dash/?team=shine" target="_blank" rel="noopener">Beauty Dash page</a></div>
         </details>
         <details><summary><span class="n">2</span> Post <em>Every week</em></summary>
@@ -507,6 +534,14 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
   var $ = function (id) { return document.getElementById(id); };
   var toast = $("toast"), tt;
   function showToast(msg) { toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function () { toast.hidden = true; }, 1800); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;
+    var t = b.getAttribute("data-copy");
+    function ok() { showToast("Copied! Now paste it 💖"); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, function () { fb(t); });
+    else fb(t);
+    function fb(x) { var a = document.createElement("textarea"); a.value = x; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (er) {} a.remove(); }
+  });
   var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
   var money = function (n) { return "$" + fmt(n); };
 
