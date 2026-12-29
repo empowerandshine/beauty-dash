@@ -308,6 +308,9 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
 .taps.tl li { margin-bottom: 4px; }
 .board.done .done-btn::before { content: ""; }
 .join.cele { box-shadow: 0 0 0 4px var(--pink); }
+
+.msgbox { display: grid; gap: 8px; }
+.msgbox .copy-msg { justify-self: start; }
 </style>
 </head>
 <body>
@@ -334,7 +337,7 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
         <ol class="taps tl">
           <li><b>Day 0 · Welcome:</b> her Start Here link.</li>
           <li><b>Day 2 · First goal:</b> 500 PV and The Shine Playbook.</li>
-          <li><b>Day 3 · Launch it:</b> Nail Class or Beauty Dash, plus a curiosity post (no link, no brand).</li>
+          <li><b>Day 3 · Launch it:</b> Nail Class or Beauty Dash, plus a curiosity post (no link, no brand). <b>You help with this one (Check-in 2).</b></li>
           <li><b>Day 7 · Check in:</b> she replies with where she's at.</li>
           <li><b>Day 12 · Customer care:</b> thank-yous, the press-on guide, check-ins.</li>
           <li><b>Day 18 · Share the love:</b> a happy customer shares one link and earns free nails.</li>
@@ -375,14 +378,30 @@ footer small { display: block; margin-top: 6px; font-size: 12px; }
     </div>
   </article>
 
-  <article class="board step" data-step="2" data-day="5">
+  <article class="board step" data-step="2" data-day="3">
     <div class="swatch"><span>Check-in 2 · Week 1</span></div>
     <div class="board-body">
-      <h2>Cheer her first post 📣</h2>
+      <h2>Help her launch 🚀</h2>
       <p class="when"></p>
-      <p>Her texts walk her through her launch and her first curiosity post. Your part: like it and leave a comment so it gets seen.</p>
-      <div class="msg" data-msg>Love your post, {name}! 😍 You're off to such a great start. Remember to reply to everyone who comments or asks!</div>
-      <button type="button" class="btn small copy-msg">Copy message</button>
+      <p>Her launch is Play 1 in The Shine Playbook. She's the hostess of her own Nail Class or Beauty Dash, and this is where new teammates get stuck most. Here's how you help:</p>
+      <ol class="taps tl">
+        <li><b>Set up her link together.</b> Hop on a quick call (or sit together) for about 10 minutes. Make sure she has her Pop-Up link (Start Here, Step 2). Then open the Nail Class page below, scroll to the very bottom and tap <b>For Brand Ambassadors: make a hostess link</b>. Help her fill it in with <b>her own name as the hostess</b>, her Pop-Up link, her name and her Messenger username. She copies the link to her Notes app and opens it once to check.</li>
+        <li><b>Cheer her curiosity posts.</b> She starts with 2 or 3 nail selfies with a short, happy caption: no link, no brand. Like and comment on each one so they get seen. Keep your comment a compliment, like "Obsessed with these!! 😍". Don't ask where they're from or name the brand.</li>
+        <li><b>Help with her replies.</b> When someone asks about her nails, she answers in the comments and sends her link in a message. The reply ideas are in Play 1. Not sure what to say to someone? Help her write it.</li>
+        <li><b>Cheer her launch post.</b> After a few curiosity posts, she shares her "Okay, I have to tell you guys something..." post and friends comment ME. Like it and leave a comment.</li>
+        <li><b>Build her first cart with her.</b> If a friend sends her a list, show her how to build a cart under her Pop-Up and send the link.</li>
+      </ol>
+      <div class="links">
+        <a class="btn small" href="https://empowerandshine.github.io/beauty-dash/nails.html?team=shine" target="_blank" rel="noopener">Nail Class page</a>
+        <a class="btn small ghost" href="https://empowerandshine.github.io/beauty-dash/?team=shine" target="_blank" rel="noopener">Beauty Dash page</a>
+        <a class="btn small ghost" href="https://empowerandshine.github.io/beauty-dash/shine-playbook.html#s4" target="_blank" rel="noopener">Play 1 in the Playbook</a>
+      </div>
+      <p><b>Text her to set up a time:</b></p>
+      <div class="msgbox"><div class="msg" data-msg>Hi {name}! Ready to launch? 💅 Let's hop on a quick call this week and I'll help you set up your Nail Class link. It only takes about 10 minutes!</div>
+      <button type="button" class="btn small copy-msg">Copy message</button></div>
+      <p><b>After her first post:</b></p>
+      <div class="msgbox"><div class="msg" data-msg>Love your post, {name}! 😍 You're off to such a great start. When people comment or ask about your nails, the reply ideas in Play 1 of your Playbook make it easy!</div>
+      <button type="button" class="btn small copy-msg">Copy message</button></div>
       <button class="done-btn" type="button">I did it!</button>
     </div>
   </article>
