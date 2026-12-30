@@ -408,7 +408,7 @@ footer { text-align: center; font-size: 12px; color: var(--muted); }
       <label for="f-ba">Your name (shown in "Host your own")
         <input id="f-ba" type="text" value="Karli" autocomplete="off">
       </label>
-      <label for="f-msgr">Your Messenger username (from facebook.com/<b>username</b>)
+      <label for="f-msgr">Your Messenger username (or just paste your Facebook profile link)
         <input id="f-msgr" type="text" value="" placeholder="e.g. karli.shines" autocomplete="off">
       </label>
       <div class="out">
@@ -429,6 +429,13 @@ footer { text-align: center; font-size: 12px; color: var(--muted); }
   var BASE = "https://empowerandshine.github.io/beauty-dash/";
   var params = new URLSearchParams(location.search);
   if (params.get("team") === "shine") document.getElementById("baTool").hidden = false;
+  function msgrUser(v) {
+    v = (v || "").trim().replace(/^@/, "");
+    var id = v.match(/[?&]id=(\d+)/); if (id) return id[1];
+    v = v.replace(/^https?:\/\//i, "").replace(/^(www\.|m\.|web\.)?(facebook\.com|fb\.com|m\.me|messenger\.com\/t)\//i, "");
+    v = v.split(/[\/?#]/)[0];
+    return v.replace(/[^A-Za-z0-9.]/g, "");
+  }
   var fHost = document.getElementById("f-host"), fLink = document.getElementById("f-link"), fBa = document.getElementById("f-ba"), fMsgr = document.getElementById("f-msgr");
   if (params.get("host")) fHost.value = params.get("host");
   if (params.get("link")) fLink.value = params.get("link");
@@ -625,7 +632,7 @@ footer { text-align: center; font-size: 12px; color: var(--muted); }
       } else if (link) { a.href = link; a.removeAttribute("aria-disabled"); }
       else { a.href = "#"; a.setAttribute("aria-disabled", "true"); }
     });
-    var q = new URLSearchParams({ host: fHost.value.trim(), link: fLink.value.trim(), ba: fBa.value.trim(), m: fMsgr.value.trim() });
+    var q = new URLSearchParams({ host: fHost.value.trim(), link: fLink.value.trim(), ba: fBa.value.trim(), m: msgrUser(fMsgr.value) });
     document.getElementById("outLink").textContent = BASE + "?" + q.toString();
   }
   [fHost, fLink, fBa, fMsgr].forEach(function (el) { el.addEventListener("input", render); });
@@ -650,7 +657,7 @@ footer { text-align: center; font-size: 12px; color: var(--muted); }
     document.getElementById("cartText").textContent = text;
     document.getElementById("sentBox").hidden = false;
     try { navigator.clipboard.writeText(text).catch(function () {}); } catch (e) {}
-    var user = fMsgr.value.trim().replace(/^@/, "").replace(/[^A-Za-z0-9.]/g, "");
+    var user = msgrUser(fMsgr.value);
     if (user) { var a = document.createElement("a"); a.href = "https://m.me/" + user; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
   });
   render();
